@@ -18,8 +18,8 @@ foxtrainer is a single binary that runs as your own user. It doesn't need root.
 **Install script.** This downloads the latest release for your CPU, checks it against the
 release's `SHA256SUMS` and puts it in `~/.local/bin`:
 
-```console
-$ curl -fsSL https://raw.githubusercontent.com/headwalluk/foxtrainer/main/install.sh | sh
+```sh
+curl -fsSL https://raw.githubusercontent.com/headwalluk/foxtrainer/main/install.sh | sh
 ```
 
 Set `FOXTRAINER_VERSION=v1.0.0` to install a particular release, or `FOXTRAINER_INSTALL_DIR` to
@@ -29,16 +29,16 @@ your shell profile. Run the same command again to upgrade.
 **By hand.** Download `foxtrainer_linux_amd64.tar.gz` (or `_arm64`) and `SHA256SUMS` from the
 [releases page](https://github.com/headwalluk/foxtrainer/releases), then:
 
-```console
-$ sha256sum --check --ignore-missing SHA256SUMS
-$ tar -xzf foxtrainer_linux_amd64.tar.gz
-$ install -m 0755 foxtrainer_linux_amd64/foxtrainer ~/.local/bin/
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+tar -xzf foxtrainer_linux_amd64.tar.gz
+install -m 0755 foxtrainer_linux_amd64/foxtrainer ~/.local/bin/
 ```
 
 Check it works:
 
-```console
-$ foxtrainer version
+```sh
+foxtrainer version
 ```
 
 **To uninstall,** delete the binary. To also remove your saved answers, downloaded sources and
@@ -47,8 +47,8 @@ wrote stays in each profile until you delete it.
 
 ## First run
 
-```console
-$ foxtrainer configure
+```sh
+foxtrainer configure
 ```
 
 The wizard asks:
@@ -68,10 +68,10 @@ For scripts, skip the wizard by passing the instance and answers as flags. Answe
 keep their saved value, or the defaults (feel `balanced`, AI `off`, privacy `strict`,
 HTTPS-only on, languages from your locale):
 
-```console
-$ foxtrainer configure --profile dev-edition-default-1 --feel balanced --ai off
-$ foxtrainer diff      # see exactly what would change
-$ foxtrainer apply     # close Firefox first
+```sh
+foxtrainer configure --profile dev-edition-default-1 --feel balanced --ai off
+foxtrainer diff      # see exactly what would change
+foxtrainer apply     # close Firefox first
 ```
 
 | Flag | Values |
@@ -86,8 +86,8 @@ $ foxtrainer apply     # close Firefox first
 
 Close Firefox, then:
 
-```console
-$ foxtrainer apply
+```sh
+foxtrainer apply
 ```
 
 `apply` rebuilds the configuration for every configured instance from your saved answers and the

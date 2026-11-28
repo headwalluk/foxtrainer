@@ -11,17 +11,17 @@ features, how strict privacy should be, which language you spell in. foxtrainer 
 applies the matching configuration to every Firefox you use, and re-applies it whenever Firefox
 or the upstream pref collections change.
 
-```console
-$ foxtrainer configure    # pick an instance, answer about 6 questions
-$ foxtrainer apply        # rebuild user.js for every configured instance
+```sh
+foxtrainer configure    # pick an instance, answer about 6 questions
+foxtrainer apply        # rebuild user.js for every configured instance
 ```
 
 ## Install
 
 On Linux (x86-64 or ARM64), install the latest release into `~/.local/bin`:
 
-```console
-$ curl -fsSL https://raw.githubusercontent.com/headwalluk/foxtrainer/main/install.sh | sh
+```sh
+curl -fsSL https://raw.githubusercontent.com/headwalluk/foxtrainer/main/install.sh | sh
 ```
 
 The script checks the download against the release's `SHA256SUMS`. For a manual download, see

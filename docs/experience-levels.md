@@ -5,8 +5,8 @@ prefs on or off; the group names below (such as `feel.quiet-ui`) are the heading
 the `user.js` foxtrainer writes. To see the exact prefs for a set of answers, and where each value
 comes from, run for example:
 
-```console
-$ foxtrainer catalogue show --feel lean --ai local --privacy standard --firefox 158
+```sh
+foxtrainer catalogue show --feel lean --ai local --privacy standard --firefox 158
 ```
 
 The defaults for a new instance are Balanced, AI off, Strict privacy, HTTPS-Only on, and the

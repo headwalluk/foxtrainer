@@ -12,8 +12,13 @@ foxtrainer needs **Go 1.26 or later**. Follow the official instructions at
 [go.dev/doc/install](https://go.dev/doc/install), which cover Linux, macOS and Windows, then
 check it works:
 
-```console
-$ go version
+```sh
+go version
+```
+
+It prints something like:
+
+```text
 go version go1.26.2 linux/amd64
 ```
 
@@ -26,42 +31,47 @@ automatically the first time. This doesn't happen if `GOTOOLCHAIN=local` is set;
 
 This fetches, builds and installs a tagged release in one step:
 
-```console
-$ go install github.com/headwalluk/foxtrainer/cmd/foxtrainer@latest
+```sh
+go install github.com/headwalluk/foxtrainer/cmd/foxtrainer@latest
 ```
 
 Use `@v1.0.0` instead of `@latest` for a particular release. The binary goes into Go's own bin
 folder, `~/go/bin` unless you've changed `GOBIN` or `GOPATH` (`go env GOPATH` shows where).
 Add that folder to your `PATH`, or move the binary somewhere that is:
 
-```console
-$ mv ~/go/bin/foxtrainer ~/.local/bin/
+```sh
+mv ~/go/bin/foxtrainer ~/.local/bin/
 ```
 
 ## Option 2: Clone and build
 
 To build a checkout, a branch or your own changes:
 
-```console
-$ git clone https://github.com/headwalluk/foxtrainer.git
-$ cd foxtrainer
-$ git checkout v1.0.0        # optional: a release tag; omit to build the latest code
-$ make build                 # writes bin/foxtrainer
-$ install -m 0755 bin/foxtrainer ~/.local/bin/
+```sh
+git clone https://github.com/headwalluk/foxtrainer.git
+cd foxtrainer
+git checkout v1.0.0        # optional: a release tag; omit to build the latest code
+make build                 # writes bin/foxtrainer
+install -m 0755 bin/foxtrainer ~/.local/bin/
 ```
 
 `make build` needs only Go and `make`. It builds with the same flags as a release and stamps the
 version from `git describe`. Without `make`, this works too:
 
-```console
-$ go build -trimpath -o bin/foxtrainer ./cmd/foxtrainer
+```sh
+go build -trimpath -o bin/foxtrainer ./cmd/foxtrainer
 ```
 
 ## Check the build
 
-```console
-$ foxtrainer version
-foxtrainer 1.0.0
+```sh
+foxtrainer version
+```
+
+It prints the release version, such as:
+
+```text
+foxtrainer 1.1.0
 ```
 
 A build from a commit after a tag shows something like `1.0.0-3-gabc1234`, and `-dirty` is added
@@ -71,8 +81,8 @@ when the checkout has uncommitted changes.
 
 Go cross-compiles without extra tools. For example, a binary for a 64-bit ARM Linux machine:
 
-```console
-$ CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -o foxtrainer-arm64 ./cmd/foxtrainer
+```sh
+CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -o foxtrainer-arm64 ./cmd/foxtrainer
 ```
 
 ## macOS

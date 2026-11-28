@@ -9,14 +9,14 @@ the pieces fit together, and [The catalogue](catalogue.md) covers the pref data.
 foxtrainer you also need [golangci-lint](https://golangci-lint.run/) v2 and
 [ShellCheck](https://www.shellcheck.net/).
 
-```console
-$ make            # lint, test, build
-$ make build      # bin/foxtrainer
-$ make test       # go test -race ./...
-$ make e2e        # end-to-end tests against a real Firefox
-$ make lint       # golangci-lint, plus shellcheck on install.sh
-$ make fmt
-$ make release    # release tarballs and SHA256SUMS in dist/
+```sh
+make            # lint, test, build
+make build      # bin/foxtrainer
+make test       # go test -race ./...
+make e2e        # end-to-end tests against a real Firefox
+make lint       # golangci-lint, plus shellcheck on install.sh
+make fmt
+make release    # release tarballs and SHA256SUMS in dist/
 ```
 
 foxtrainer is developed and tested on Linux. It builds on macOS, but is untested there.
