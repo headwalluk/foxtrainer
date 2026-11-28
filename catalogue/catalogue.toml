@@ -2,7 +2,7 @@
 # Groups live in groups/*.toml. Format: docs/catalogue.md.
 
 schema_version    = 1
-catalogue_version = "2026.10.0"
+catalogue_version = "2026.11.0"
 
 [sources.betterfox]
 format     = "betterfox"

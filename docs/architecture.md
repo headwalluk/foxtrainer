@@ -82,8 +82,9 @@ whichever member was used last. The other members are only in the group's datast
 use; `StoreID=` in `profiles.ini` does.
 
 Firefox keeps the prefs in its `permanentSharedPrefs` list in that store's `SharedPrefs` table,
-and at startup writes the stored values over whatever `user.js` set. The Firefox 158 list is in
-`internal/firefox/sharedprefs.go` (`IsGroupSharedPref`); it changes between Firefox versions.
+and at startup writes the stored values over whatever `user.js` set. The Firefox 158 list (unchanged
+through 162) is in `internal/firefox/sharedprefs.go` (`IsGroupSharedPref`); it can change between
+Firefox versions.
 
 foxtrainer 1.0 doesn't write the store. For an instance whose profile has a `StoreID`:
 

@@ -48,8 +48,10 @@ func (current *harness) withMarionette(test *testing.T, probe func(client *mario
 	ctx, cancel := context.WithTimeout(test.Context(), 60*time.Second)
 	defer cancel()
 
+	// Firefox 159+ grants chrome-context access only through MOZ_REMOTE_ALLOW_SYSTEM_ACCESS and
+	// ignores the old flag; 158 and earlier need the flag.
 	command := exec.CommandContext(ctx, current.firefox, "--headless", "--marionette", "-remote-allow-system-access", "-no-remote", "-P", "e2e")
-	command.Env = hermeticEnvironment(current.homeDir)
+	command.Env = append(hermeticEnvironment(current.homeDir), "MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1")
 	command.Cancel = func() error { return command.Process.Signal(syscall.SIGTERM) }
 	command.WaitDelay = 20 * time.Second
 

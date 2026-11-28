@@ -77,14 +77,16 @@ These are the global preferences, as they apply in Go:
 
 - Unit tests run against a fake `HOME` and fixture `profiles.ini` / `installs.ini` layouts.
 - End-to-end tests run Firefox headless on throwaway profiles in a temp dir and query it over
-  Marionette (`--headless --marionette -remote-allow-system-access -no-remote --profile DIR`,
-  with a non-default `marionette.port` in `user.js`).
+  Marionette: `--headless --marionette -no-remote --profile DIR`, a non-default `marionette.port`
+  in `user.js`, and `MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1` in the environment for chrome context
+  (Firefox 158 and earlier take the `-remote-allow-system-access` flag instead).
 - **Never** run tests against the developer's real profiles in `~/.mozilla` or `~/.config/mozilla`.
 - `make e2e` (build tag `e2e`) runs the CLI against real headless Firefox in a fake `HOME`, with a
   hermetic environment, and checks the values Firefox saved in `prefs.js`.
 - Marionette's automation prefs (`RecommendedPreferences.sys.mjs`) override some prefs under test,
   e.g. `browser.ml.enable` and `browser.translations.enable`. Verify pref values from `prefs.js`
-  after a plain headless run, not over Marionette.
+  after a plain headless run, not over Marionette. From Firefox 159 they are set on the default
+  branch, so a default-pref dump over Marionette needs `remote.prefs.recommended = false` in `user.js`.
 - The interactive wizard must be checked in a real terminal; piped tests only cover `--accessible`.
   Drive it in a detached tmux session of your own (never the user's panes):
   `tmux new-session -d -s foxtrainer-wizard-test -x 110 -y 30 "env HOME=<fake> bin/foxtrainer configure"`,

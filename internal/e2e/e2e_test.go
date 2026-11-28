@@ -21,6 +21,7 @@ import (
 
 	"github.com/headwalluk/foxtrainer/internal/cli"
 	"github.com/headwalluk/foxtrainer/internal/config"
+	"github.com/headwalluk/foxtrainer/internal/firefox"
 	"github.com/headwalluk/foxtrainer/internal/prefs"
 )
 
@@ -140,6 +141,23 @@ func (current *harness) profileDir(test *testing.T) string {
 	return matches[0]
 }
 
+// majorVersion returns the major version of the Firefox under test, from its application.ini.
+func (current *harness) majorVersion(test *testing.T) int {
+	test.Helper()
+
+	resolvedBinary, resolveError := filepath.EvalSymlinks(current.firefox)
+	if resolveError != nil {
+		test.Fatal(resolveError)
+	}
+
+	install, found, readError := firefox.ReadInstall(filepath.Dir(resolvedBinary))
+	if readError != nil || !found {
+		test.Fatalf("read the install beside %s: found %v, %v", resolvedBinary, found, readError)
+	}
+
+	return install.MajorVersion
+}
+
 // prefsJS returns the user values Firefox saved in the profile's prefs.js.
 func (current *harness) prefsJS(test *testing.T) map[string]prefs.Value {
 	test.Helper()
@@ -182,6 +200,12 @@ func TestApplyThenFirefoxHonoursIt(test *testing.T) {
 		"browser.newtabpage.activity-stream.feeds.weatherfeed":       prefs.Bool(false),
 		"browser.newtabpage.activity-stream.widgets.weather.enabled": prefs.Bool(false),
 		"browser.newtabpage.activity-stream.feeds.topsites":          prefs.Bool(false),
+	}
+
+	// prefs.js only keeps values that differ from Firefox's default, and these are new or flipped in 162.
+	if current.majorVersion(test) >= 162 {
+		expected["dom.viewTransitions.cross-document.enabled"] = prefs.Bool(false)
+		expected["browser.ai.control.generatedWidgets"] = prefs.String("blocked")
 	}
 
 	for name, want := range expected {

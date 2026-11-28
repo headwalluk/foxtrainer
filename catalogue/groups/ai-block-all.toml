@@ -11,6 +11,7 @@ when        = { ai = ["off"] }
 "browser.ai.control.linkPreviewKeyPoints" = { value = "blocked", since = 148 }
 "browser.ai.control.sidebarChatbot"       = { value = "blocked", since = 148 }
 "browser.ai.control.smartWindow"          = { value = "blocked", since = 150 }
+"browser.ai.control.generatedWidgets"     = { value = "blocked", since = 162 }
 "browser.ai.control.speechRecognition"    = { value = "blocked", since = 157 }
 "browser.ml.enable"                       = false
 "extensions.ml.enabled"                   = false
@@ -26,5 +27,6 @@ when        = { ai = ["off"] }
 "pdfjs.enableGuessAltText"                = false
 "pdfjs.enableAltTextModelDownload"        = false
 "browser.smartwindow.enabled"             = { value = false, since = 150 }
+"browser.widgets.generated.enabled"       = { value = false, since = 162 }
 "media.webspeech.recognition.enable"      = false
 "browser.translations.enable"             = false

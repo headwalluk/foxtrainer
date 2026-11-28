@@ -36,7 +36,10 @@ Whatever you answer, these groups apply:
 | **Full-fat** | Keep all the features; just no telemetry, ads or nags | Nothing beyond the always-on groups |
 
 - `feel.quiet-ui`: no welcome or default-browser prompts, no notification requests from sites,
-  no full-screen animation, and a tidier URL bar.
+  no full-screen animation, no animated cross-fades between pages, and a tidier URL bar. The
+  cross-fades are sites opting in to view transitions
+  (`@view-transition { navigation: auto; }`), which Firefox plays from version 162; with them
+  off, each page loads and paints as it arrives.
 - `feel.new-tab`: no stories, weather or shortcuts on the new tab page; just the search box.
 - `feel.lean-extras`: no What's New page after updates, fewer URL bar suggestions (trending,
   add-ons, MDN, Wikipedia, recent searches), no new tab wallpapers or highlights, and the full
@@ -47,7 +50,7 @@ Whatever you answer, these groups apply:
 | Choice | Intent | Adds |
 |---|---|---|
 | **Off** | Block every AI feature, on-device and cloud, including translations | `ai.block-all` |
-| **Local only** | Keep on-device features such as translations; block the chatbot sidebar and Smart Window | `ai.block-cloud` |
+| **Local only** | Keep on-device features such as translations; block the chatbot sidebar, Smart Window and AI-generated widgets | `ai.block-cloud` |
 | **Everything** | Leave Firefox's AI features as Firefox ships them | Nothing |
 
 See [Disable AI in Firefox](disable-ai-in-firefox.md) for the prefs involved.

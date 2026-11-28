@@ -19,6 +19,7 @@ and a dropdown per feature. Behind it are these prefs:
 | `browser.ai.control.sidebarChatbot` | The AI chatbot sidebar | 148 |
 | `browser.ai.control.smartWindow` | Smart Window | 150 |
 | `browser.ai.control.speechRecognition` | Speech recognition for websites | 157 |
+| `browser.ai.control.generatedWidgets` | Custom widgets written by AI from a prompt ("CustomWidgets" in the policy) | 162 |
 
 The per-feature prefs default to `"default"`, meaning "follow the global switch". Firefox ESR
 140 has no AI Controls; only the feature prefs below apply there.
@@ -44,14 +45,16 @@ steps. foxtrainer therefore sets the control prefs **and** the feature prefs, as
 | Speech recognition | On your device | `media.webspeech.recognition.enable` |
 | Chatbot sidebar | In the cloud, with the provider you choose | `browser.ml.chat.enabled`, `.menu`, `.page`, `.sidebar`, `.shortcuts` |
 | Smart Window | In the cloud, through Mozilla | `browser.smartwindow.enabled` (150+) |
+| Custom widgets | In the cloud, through Mozilla (signed in to a Mozilla account) | `browser.widgets.generated.enabled` (162+) |
 
 ## What each answer sets
 
 - **Off** (`ai.block-all`): the global switch and every per-feature control set to
   `"blocked"`, and every feature pref in the table above set to `false`. Translations go too.
-- **Local only** (`ai.block-cloud`): the chatbot and Smart Window controls set to `"blocked"`,
-  and the `browser.ml.chat.*` prefs and `browser.smartwindow.enabled` set to `false`. On-device
-  features stay as Firefox ships them.
+- **Local only** (`ai.block-cloud`): the chatbot, Smart Window and custom widget controls set
+  to `"blocked"`, and the `browser.ml.chat.*` prefs, `browser.smartwindow.enabled` and
+  `browser.widgets.generated.enabled` set to `false`. On-device features stay as Firefox ships
+  them.
 - **Everything**: nothing is set. If you switch to it from Off or Local only, the next `apply`
   removes foxtrainer's earlier values from `prefs.js`, so Firefox's defaults return.
 

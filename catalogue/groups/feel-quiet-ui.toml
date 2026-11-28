@@ -1,6 +1,6 @@
 id          = "feel.quiet-ui"
 title       = "A quieter interface"
-description = "No welcome or default-browser prompts, no notification requests from sites, no full-screen animation, and a tidier URL bar."
+description = "No welcome or default-browser prompts, no notification requests from sites, no full-screen animation, no animated cross-fades between pages, and a tidier URL bar."
 when        = { feel = ["lean", "balanced"] }
 
 [[include]]
@@ -39,3 +39,8 @@ prefs  = [
   "browser.urlbar.groupLabels.enabled",
   "permissions.default.desktop-notification",
 ]
+
+# Pages that declare @view-transition { navigation: auto; } cross-fade into the next page.
+# On by default from Firefox 162; with it off, navigation renders as before.
+[prefs]
+"dom.viewTransitions.cross-document.enabled" = false
